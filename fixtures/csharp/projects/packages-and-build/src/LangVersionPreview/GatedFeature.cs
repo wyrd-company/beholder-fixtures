@@ -1,13 +1,9 @@
-// CS-CAN-099: version-gated syntax under LangVersion preview — uses preview features gated behind preview.
-// Uses C# 14 preview field keyword and extension members if available; otherwise latest features plus preview marker.
+// CS-CAN-099: demonstrates the explicit LangVersion preview setting with valid C# 14 syntax.
 namespace Catalog.Packages.LangPreview;
 
-// Demonstrates preview-gated compilation; the LangVersion preview enables preview syntax.
 public class PreviewFeature
 {
-    // Preview field keyword (C# 14) — backing field for property without explicit field.
-    // This syntax requires LangVersion preview in SDK 10.0.110 if still preview, or latest if already stable.
-    // The declaration is valid and distinct under preview.
+    // C# 14 field keyword: accesses the compiler-generated backing field.
     public string Name
     {
         get => field;
@@ -20,5 +16,5 @@ public class PreviewFeature
     public string Describe() => $"{Name}:{string.Join(",", Numbers)}";
 
     public const string LanguageVersion = "preview";
-    public const string SdkVersion = "10.0.110";
+    public const string SdkVersion = "10.0.404";
 }

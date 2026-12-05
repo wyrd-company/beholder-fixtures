@@ -13,5 +13,5 @@ public static class FixedFeature
 {
     public static FixedRecord Create() => new(1, "fixed");
     public const string LanguageVersion = "10.0";
-    public const string SdkVersion = "10.0.110";
+    public const string SdkVersion = "10.0.404";
 }

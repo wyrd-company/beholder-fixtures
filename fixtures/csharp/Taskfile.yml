@@ -6,6 +6,16 @@
 version: '3'
 
 tasks:
+  prepare:
+    desc: Restore initial build assets and cache SDK-selected packs for offline fixture builds
+    dir: '{{.TASKFILE_DIR}}'
+    cmds:
+      - dotnet restore projects/framework-and-builtin-generators/FrameworkAndGenerators.sln --source https://api.nuget.org/v3/index.json -p:NuGetAudit=false
+      - dotnet restore projects/deployment-and-platform/DeploymentAndPlatform.sln --source https://api.nuget.org/v3/index.json -p:NuGetAudit=false
+      - dotnet restore projects/deployment-and-platform/src/App/App.csproj --source https://api.nuget.org/v3/index.json -p:RuntimeIdentifier=linux-x64 -p:SelfContained=true -p:PublishAot=true -p:NuGetAudit=false
+      - dotnet restore projects/functions-and-async/FunctionsAndAsync.sln
+      - dotnet restore projects/members-and-operators/MembersAndOperators.sln
+
   build:
     desc: Build all C# fixture projects
     cmds:

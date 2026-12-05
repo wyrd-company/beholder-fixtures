@@ -43,10 +43,8 @@ source.
 ## Declared build contexts
 
 - Default `net10.0`.
-- Trimming and single-file publish using `Microsoft.NET.ILLink.Tasks` 10.0.10
-  (installed).
-- Native AOT publish using `Microsoft.DotNet.ILCompiler` 10.0.10 (installed) with
-  the locally installed `clang` for native linking.
+- Trimming and single-file publish using `Microsoft.NET.ILLink.Tasks` 10.0.15 from the local NuGet cache populated by the corpus's `task prepare`.
+- Native AOT publish using `Microsoft.DotNet.ILCompiler` 10.0.15 from the same cache, with locally installed `clang` for native linking.
 
 The trimming, single-file, and AOT analyzers surface their warnings during the
 default build of the annotated source; the publish contexts exercise the

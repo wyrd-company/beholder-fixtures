@@ -7,7 +7,7 @@ relationships:
 
 # interop-languages-and-testing coverage
 
-The default build context is `net10.0` with the SDK-default language version on `ubuntu.26.04-x64` (CoreCLR 10.0.10). The non-C# CLI producer is compiled on `net10.0` as F# (`src/InteropProducer/InteropProducer.fsproj`). The project has one planned test project (`src/InteropTests`) as required by CS-CAN-117; its test source is the coverage for CS-CAN-117.
+The default build context is `net10.0` with the SDK-default language version on `ubuntu.26.04-x64` (CoreCLR 10.0.15). The non-C# CLI producer is compiled on `net10.0` as F# (`src/InteropProducer/InteropProducer.fsproj`). The project has one planned test project (`src/InteropTests`) as required by CS-CAN-117; its test source is the coverage for CS-CAN-117.
 
 | Canonical checklist identifier | Stable source path | Named declaration, attribute, project, package, or test | Build context | Additional variant locators |
 | --- | --- | --- | --- | --- |

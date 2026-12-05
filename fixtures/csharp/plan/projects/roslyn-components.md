@@ -44,8 +44,8 @@ diagnostic states, not valid fixture source.
 - Default `net10.0` for the consumer project.
 - `netstandard2.0` for the generator, analyzer, and suppressor assemblies. This
   is the standard Roslyn component target framework and it loads in the SDK
-  10.0.110
-  Roslyn host: that host is `csc` 5.0 running on CoreCLR 10.0.10, and a component
+  10.0.404
+  Roslyn host: that host is `csc` 5.9 running on CoreCLR 10.0.15, and a component
   compiled against Roslyn API 4.14.0 targeting `netstandard2.0` is at or below the
   host's Roslyn version and within a framework the host implements, so it loads.
   `netstandard2.0` is not among the installed packs and is made available by a
@@ -58,8 +58,8 @@ the generator, analyzer, and suppressor assemblies:
 
 - **`Microsoft.CodeAnalysis.CSharp` version 4.14.0** (MIT-licensed Roslyn API),
   with its transitive **`Microsoft.CodeAnalysis.Common` 4.14.0**. Version 4.14.0
-  is the current stable Roslyn API release and is at or below the host's `csc` 5.0,
-  so components built against it load in the SDK 10.0.110 compiler.
+  is at or below the host's `csc` 5.9,
+  so components built against it load in the SDK 10.0.404 compiler.
 - **`Microsoft.CodeAnalysis.Analyzers` version 3.11.0** (MIT-licensed), the
   analyzer and generator authoring support these APIs require.
 - **`NETStandard.Library` version 2.0.3** (MIT-licensed), the `netstandard2.0`

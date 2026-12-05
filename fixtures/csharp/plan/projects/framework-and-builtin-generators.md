@@ -56,7 +56,7 @@ states, not valid fixture source.
 
 - Default `net10.0`.
 - ASP.NET Core shared framework through the Web SDK and `FrameworkReference`
-  (`Microsoft.AspNetCore.App` 10.0.10, installed).
+  (`Microsoft.AspNetCore.App` 10.0.15, installed).
 
 ## Dependency needs
 

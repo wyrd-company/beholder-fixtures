@@ -9,12 +9,12 @@ relationships:
 
 ## Selected toolchain
 
-- **.NET SDK:** 10.0.110 (the only SDK installed; no `global.json` pin present).
-- **MSBuild:** 18.0.11 bundled with the SDK.
-- **Roslyn:** the C# compiler bundled in SDK 10.0.110.
-- **Runtime / CLR:** CoreCLR, host and shared framework 10.0.10
-  (`Microsoft.NETCore.App` 10.0.10, `Microsoft.AspNetCore.App` 10.0.10).
-- **Runtime identifier:** `ubuntu.26.04-x64` (64-bit x86 Linux).
+- **.NET SDK:** 10.0.404 (pinned in [`global.json`](../global.json)).
+- **MSBuild:** 18.9.15 bundled with the SDK.
+- **Roslyn:** 5.9.0-1.26529.119 bundled with the SDK.
+- **Runtime / CLR:** CoreCLR, host and shared framework 10.0.15
+  (`Microsoft.NETCore.App` 10.0.15, `Microsoft.AspNetCore.App` 10.0.15).
+- **Host and runtime identifier:** Ubuntu 26.04 on x64, with the SDK's portable `linux-x64` RID.
 - **Language version:** the SDK's default C# language version for the current
   target framework, with earlier versions selected through `LangVersion` where a
   checklist item's behavior is version-gated.
@@ -24,12 +24,7 @@ processes, Windows- or macOS-only frameworks, or external services.
 
 ## Build contexts
 
-The default build context is `net10.0` on CoreCLR 10.0.10, `ubuntu.26.04-x64`,
-SDK-default language version, safe (non-unsafe) compilation. Each context below
-is either installed with the SDK and confirmed to build offline with no package
-source, or made locally available by a named vendored dependency recorded in the
-owning project's brief. A project declares only the contexts its assignments
-require.
+The default build context is `net10.0` on CoreCLR 10.0.15, `ubuntu.26.04-x64`, with the SDK-default language version and safe compilation. The SDK, its cached packs, and the vendored dependencies listed in project briefs provide the contexts below for offline builds. A project declares only the contexts its assignments require.
 
 | Context | Availability | Owning projects |
 | --- | --- | --- |
@@ -37,10 +32,10 @@ require.
 | Earlier `LangVersion` selections | Single Roslyn, no extra packs; offline-confirmed | source-and-binding, packages-and-build |
 | Unsafe compilation (`AllowUnsafeBlocks`) | Roslyn intrinsic; offline-confirmed | unsafe-and-lowlevel |
 | Native C companion library (`clang`/`gcc`) | `clang` and `gcc` present | unsafe-and-lowlevel |
-| ASP.NET Core shared framework (Web SDK / `FrameworkReference`) | `Microsoft.AspNetCore.App.Ref` 10.0.10 installed; offline-confirmed | framework-and-builtin-generators |
-| Trimming, single-file, Native Ahead-of-Time (AOT) publish | `Microsoft.NET.ILLink.Tasks` and `Microsoft.DotNet.ILCompiler` 10.0.10 in the SDK offline source; `clang` present for AOT link | deployment-and-platform |
+| ASP.NET Core shared framework (Web SDK / `FrameworkReference`) | `Microsoft.AspNetCore.App.Ref` 10.0.15 installed; the Web SDK's implicit assets package cached by `task prepare` | framework-and-builtin-generators |
+| Trimming, single-file, Native Ahead-of-Time (AOT) publish | Runtime packs, `Microsoft.NET.ILLink.Tasks` and `Microsoft.DotNet.ILCompiler` 10.0.15 cached by `task prepare`; `clang` for AOT linking | deployment-and-platform |
 | `netstandard2.1` second target framework for multi-targeting | Not in the installed packs; made available by the vendored `NETStandard.Library.Ref` 2.1.0 reference pack (packages-and-build dependency need) | packages-and-build |
-| `netstandard2.0` Roslyn component compilation | Not in the installed packs; made available by the vendored `NETStandard.Library` 2.0.3 pack plus the Roslyn API packages (roslyn-components dependency need); the resulting components load in the SDK's Roslyn 5.0 host | roslyn-components |
+| `netstandard2.0` Roslyn component compilation | Not in the installed packs; made available by the vendored `NETStandard.Library` 2.0.3 pack plus the Roslyn API packages (roslyn-components dependency need); the resulting components load in the SDK's Roslyn 5.9 host | roslyn-components |
 | Non-C# CLI producer (Visual Basic and F#) | Both bundled with the SDK; compile offline on `net10.0` | interop-languages-and-testing |
 
 ## Projects
@@ -108,7 +103,7 @@ or recovered malformed syntax, which ground rules exclude from fixture content.
 | Identifier | Reason |
 | --- | --- |
 | CS-CAN-109 | COM interop and embedded type equivalence are Windows-only; the corpus host is `ubuntu.26.04-x64`. |
-| CS-CAN-114 | Compiler breaking-change boundaries require pinned historical compiler and SDK pairs; the corpus provisions only SDK 10.0.110 and no moving-`latest` evidence is permitted. |
+| CS-CAN-114 | Compiler breaking-change boundaries require pinned historical compiler and SDK pairs; the corpus provisions only SDK 10.0.404 and no moving-`latest` evidence is permitted. |
 
 ### Excluded variants of otherwise in-scope items
 

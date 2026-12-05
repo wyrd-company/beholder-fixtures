@@ -81,8 +81,7 @@
 
   <!-- CS-CAN-101: Vendored reference pack for netstandard2.1 inner build (NETStandard.Library.Ref 2.1.0).
        The pack is vendored at vendor/NETStandard.Library.Ref.2.1.0.nupkg with provenance (README.md, LICENSE.txt, THIRD-PARTY-NOTICES.txt, NOTICE.nuspec).
-       On SDK 10.0.110 the netstandard2.1 ref pack is already available via Microsoft.NETCore.App.Ref, so no explicit PackageReference is required for the build to succeed offline.
-       Offline restore of a netstandard2.1 compilation requires only that vendored pack when the SDK does not provide it; provenance and MSI metadata are preserved for that scenario. -->
+       The SDK implicitly requests NETStandard.Library.Ref for netstandard2.1. The vendor feed satisfies that request during offline restore. -->
 
   <!-- CS-CAN-103: NuGet build assets flow through imported props/targets already via Acme.BuildTools buildTransitive. -->
 

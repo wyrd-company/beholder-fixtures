@@ -18,5 +18,5 @@ public sealed class LatestFeature
     public string Describe() => $"{RequiredName}:{string.Join(",", Numbers)}:{FileLocalHelper.Note}";
 
     public const string LanguageVersion = "latest";
-    public const string SdkVersion = "10.0.110";
+    public const string SdkVersion = "10.0.404";
 }

@@ -5,9 +5,9 @@ namespace Catalog.Packages;
 
 public static class CompilerVersion
 {
-    public const string SdkVersion = "10.0.110";
-    public const string CompilerVersionString = "5.0.0-2.26326.116"; // Roslyn bundled with SDK 10.0.110 (csc -version 5.0.0-2.26326.116 f7d90799)
-    public const string RuntimeVersion = "10.0.10";
+    public const string SdkVersion = "10.0.404";
+    public const string CompilerVersionString = "5.9.0-1.26529.119"; // csc -version in SDK 10.0.404
+    public const string RuntimeVersion = "10.0.15";
     public const string TargetFrameworkDefault = "net10.0";
     public const string LanguageVersionDefault = "latest"; // SDK default for net10.0
 }
