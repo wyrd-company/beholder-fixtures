@@ -34,7 +34,7 @@ authoring:
     ToString and PrintMembers are nullable-oblivious (`object~`, `string~`, `@{StringBuilder}~`) as the compiler emits them in metadata, which a compile probe outside the tree confirmed; a record class''s
     are annotated. A delegate''s compiler-supplied parameters are oblivious. Signatures were written before any compiler report was run on this project. The Roslyn report''s first run disagreed on Coordinate''s
     Equals(object) and ToString annotations, which settled the profile rule above, and found a report defect in a self-referencing generic constraint. The same author wrote the Roslyn report script, which
-    limits independence. No indexer or language service was used.'
+    limits independence. No indexer or language service was used. The seven build contexts were rechecked against compiler reports from SDK 10.0.404 and Roslyn 5.9.0-1.26529.119.'
   tools:
   - name: .NET SDK
     version: 10.0.403
@@ -206,7 +206,7 @@ contexts:
     configuration: Release
     target-framework: net10.0
     properties: [Configuration=Release]
-    release: 10.0.403
+    release: 10.0.404
   command: dotnet build src/Core/Core.csproj --no-restore -c Release
 - id: friend-access
   parameters:
@@ -214,7 +214,7 @@ contexts:
     configuration: Release
     target-framework: net10.0
     properties: [Configuration=Release]
-    release: 10.0.403
+    release: 10.0.404
   command: dotnet build src/FriendAccess/FriendAccess.csproj --no-restore -c Release
 - id: external-access
   parameters:
@@ -222,7 +222,7 @@ contexts:
     configuration: Release
     target-framework: net10.0
     properties: [Configuration=Release]
-    release: 10.0.403
+    release: 10.0.404
   command: dotnet build src/ExternalAccess/ExternalAccess.csproj --no-restore -c Release
 - id: constants-consumer
   parameters:
@@ -230,7 +230,7 @@ contexts:
     configuration: Release
     target-framework: net10.0
     properties: [Configuration=Release]
-    release: 10.0.403
+    release: 10.0.404
   command: dotnet build src/ConstantsConsumer/ConstantsConsumer.csproj --no-restore -c Release
 - id: csharp9
   parameters:
@@ -238,7 +238,7 @@ contexts:
     configuration: Release
     target-framework: net10.0
     properties: [Configuration=Release]
-    release: 10.0.403
+    release: 10.0.404
   command: dotnet build contexts/csharp9/CSharp9.csproj --no-restore -c Release
 - id: csharp11
   parameters:
@@ -246,7 +246,7 @@ contexts:
     configuration: Release
     target-framework: net10.0
     properties: [Configuration=Release]
-    release: 10.0.403
+    release: 10.0.404
   command: dotnet build contexts/csharp11/CSharp11.csproj --no-restore -c Release
 - id: csharp13
   parameters:
@@ -254,7 +254,7 @@ contexts:
     configuration: Release
     target-framework: net10.0
     properties: [Configuration=Release]
-    release: 10.0.403
+    release: 10.0.404
   command: dotnet build contexts/csharp13/CSharp13.csproj --no-restore -c Release
 distributions:
 - id: d.core
