@@ -41,7 +41,7 @@ task test
 
 Each language's `ground-rules.md` describes the required toolchain. Build, lint, and test tasks run offline using the provisioned toolchain and vendored dependencies.
 
-For C#, install the exact SDK in [`fixtures/csharp/global.json`](fixtures/csharp/global.json) from the [.NET 10 downloads](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Run `dotnet --version` from `fixtures/csharp` to verify it. Run `task --dir fixtures/csharp prepare` on a fresh checkout or after changing SDKs. It needs network access to cache the SDK-selected ASP.NET Core assets and the runtime, trimming, and Native AOT packs. It also restores initial build assets for fixtures that run with `--no-restore`. The deployment fixture requires `clang` and the zlib development headers.
+For C#, install the exact SDK in [`fixtures/csharp/global.json`](fixtures/csharp/global.json) from the [.NET 10 downloads](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). For a side-by-side installation, set `DOTNET_ROOT` to the SDK installation directory containing `dotnet` and put that directory first on `PATH`. Run `dotnet --version` from `fixtures/csharp` to verify it. Run `task --dir fixtures/csharp prepare` on a fresh checkout or after changing SDKs. It needs network access to cache the SDK-selected ASP.NET Core assets and the runtime, trimming, and Native AOT packs. It also restores initial build assets for fixtures that run with `--no-restore`. The deployment fixture requires `clang` and the zlib development headers.
 
 Semantic-oracle datasets are written and checked with Beholder's
 `semantic-oracle` tools. The format is specified in Beholder's

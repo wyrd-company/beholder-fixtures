@@ -83,6 +83,8 @@ projects, or vendored third-party packages. A reviewed project brief names every
 third-party dependency. An implementor may access the network only to acquire
 those named dependencies.
 
+Toolchain setup may use the network to install the pinned SDK and cache the web and deployment packs it selects. The corpus root's `task prepare` performs that restore and initializes build assets before offline validation.
+
 Vendored third-party source includes:
 
 - A pinned package version or source revision.

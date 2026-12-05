@@ -29,6 +29,8 @@ All versions are pinned to a single stable release and restored offline via
 The stable xUnit **v2** line is used intentionally; xUnit v3 and
 `Microsoft.Testing.Platform` are unresolved in CS-GAP-010 and are not used.
 
+The F# producer explicitly references the vendored `FSharp.Core` so the producer, C# consumer, and tests restore the same version through the offline feed. The compiler comes from the pinned corpus SDK. The table records the SDK that supplied the vendored package.
+
 ## Offline feasibility
 
 - `nuget.config` clears all upstream sources and adds only `./vendor/packages`.
