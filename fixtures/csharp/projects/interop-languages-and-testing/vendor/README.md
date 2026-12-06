@@ -24,7 +24,7 @@ All versions are pinned to a single stable release and restored offline via
 | `Microsoft.TestPlatform.ObjectModel` | 17.11.1 | nuget.org | MIT | https://github.com/microsoft/vstest |
 | `Microsoft.TestPlatform.TestHost` | 17.11.1 | nuget.org | MIT | https://github.com/microsoft/vstest |
 | `Newtonsoft.Json` | 13.0.1 | nuget.org | MIT | https://www.newtonsoft.com/json |
-| `FSharp.Core` | 10.0.110 | SDK 10.0.110 `FSharp/library-packs` (`/usr/lib/dotnet/sdk/10.0.110/FSharp/library-packs/FSharp.Core.10.0.110.nupkg`) | MIT | https://github.com/dotnet/fsharp |
+| `FSharp.Core` | 10.1.404 | .NET SDK 10.0.404 (`FSharp/library-packs/FSharp.Core.10.1.404.nupkg`) | MIT | https://github.com/dotnet/fsharp |
 
 The stable xUnit **v2** line is used intentionally; xUnit v3 and
 `Microsoft.Testing.Platform` are unresolved in CS-GAP-010 and are not used.
@@ -75,4 +75,4 @@ own SPDX expression.
 `microsoft.testplatform.testhost.17.11.1.ThirdPartyNotices.txt`.
 
 The per-package records map each package to its `LocalLicense` file and
-`VendoredPackage`, with flat-container provenance verified.
+`VendoredPackage`, with provenance from NuGet or the .NET SDK as indicated.

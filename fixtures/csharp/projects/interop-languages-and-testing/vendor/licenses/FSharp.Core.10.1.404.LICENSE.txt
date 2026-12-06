@@ -1,13 +1,13 @@
-Package: fsharp.core 10.0.110
+Package: fsharp.core 10.1.404
 PackageId: fsharp.core
-Version: 10.0.110
-Source: SDK 10.0.110 FSharp/library-packs + https://api.nuget.org/v3-flatcontainer/fsharp.core/10.0.110/fsharp.core.10.0.110.nupkg
+Version: 10.1.404
+Source: .NET SDK 10.0.404 FSharp/library-packs/FSharp.Core.10.1.404.nupkg
 License: MIT
 LicenseUrl: https://licenses.nuget.org/MIT
 ProjectUrl: https://github.com/dotnet/fsharp
 Copyright: © Microsoft Corporation. All rights reserved.
 LocalLicense: vendor/licenses/MIT.txt
-VendoredPackage: vendor/packages/FSharp.Core.10.0.110.nupkg
+VendoredPackage: vendor/packages/FSharp.Core.10.1.404.nupkg
 
 This file records provenance for offline restore. The original .nupkg in vendor/packages
 contains the authoritative .nuspec license metadata. This package declares its license as
@@ -17,4 +17,5 @@ specific copyright holder is the Copyright value above, taken verbatim from the 
 ThirdPartyNotices where present are preserved as separate files or in the original package
 (e.g., vendor/licenses/microsoft.codecoverage.17.11.1.ThirdPartyNotices.txt).
 
-Flat-container provenance verified: SDK 10.0.110 FSharp/library-packs + https://api.nuget.org/v3-flatcontainer/fsharp.core/10.0.110/fsharp.core.10.0.110.nupkg
+The vendored package is the unmodified copy from the .NET SDK 10.0.404 library packs.
+Source revision: https://github.com/dotnet/dotnet/commit/2ab2854867733112c84ac12c4273d7970ac3afdf

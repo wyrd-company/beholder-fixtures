@@ -59,9 +59,9 @@ The stable xUnit v2 line is selected deliberately; xUnit v3 and
 Microsoft.Testing.Platform are unresolved in CS-GAP-010 and are not used. The
 implementor pins each package to a single stable version, records their source and
 license and notice files, and preserves the NuGet and MSBuild metadata needed for
-offline restore, build, and `test`. The non-C# CLI producer of CS-CAN-116 is
-project-local source in a supported companion language and needs no third-party
-dependency.
+offline restore, build, and `test`.
+
+The F# CLI producer of CS-CAN-116 uses `FSharp.Core`. The project vendors the library pack from the pinned corpus SDK, together with its provenance and MIT license, so the producer, consumer, and tests share one version offline.
 
 ## Generated-source needs
 
