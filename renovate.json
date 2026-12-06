@@ -5,5 +5,12 @@
   ],
   "ignorePaths": [
     "fixtures/**"
+  ],
+  "packageRules": [
+    {
+      "description": "Fixture dependencies are vendored and updated with their fixture plans.",
+      "matchFileNames": ["fixtures/**"],
+      "enabled": false
+    }
   ]
 }
